@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Delivery Landing Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* HEADER */
+header{
+    background:#ff5722;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+}
+
+/* NAVBAR */
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:yellow;
+}
+
+/* HERO SECTION */
+.hero{
+    background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') center/cover no-repeat;
+    height:400px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero-content{
+    background:rgba(0,0,0,0.6);
+    padding:30px;
+    border-radius:10px;
+}
+
+.hero-content h1{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.hero-content p{
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+.hero-content button{
+    padding:12px 25px;
+    border:none;
+    background:#ff5722;
+    color:white;
+    font-size:18px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.hero-content button:hover{
+    background:#e64a19;
+}
+
+/* TABLE SECTION */
+.table-section{
+    padding:40px 20px;
+    text-align:center;
+}
+
+.table-section h2{
+    margin-bottom:20px;
+    color:#ff5722;
+}
+
+table{
+    width:90%;
+    margin:auto;
+    border-collapse:collapse;
+}
+
+table th, table td{
+    border:1px solid #ddd;
+    padding:15px;
+    text-align:center;
+}
+
+table th{
+    background:#ff5722;
+    color:white;
+}
+
+table tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+/* FOOTER */
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+
+/* RESPONSIVE DESIGN */
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    nav ul{
+        justify-content:center;
+        margin-top:10px;
+    }
+
+    .hero-content h1{
+        font-size:30px;
+    }
+
+    .hero-content p{
+        font-size:16px;
+    }
+
+    table{
+        width:100%;
+        font-size:14px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">FoodExpress</div>
+
+    <nav>
+        <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="order.html">Order</a></li>
+            <li><a href="bill.html">Bill</a></li>
+            <li><a href="logout.html">Logout</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Delicious Food Delivered Fast</h1>
+        <p>Order your favorite meals anytime anywhere</p>
+        <button onclick="showMessage()">Order Now</button>
+    </div>
+</section>
+
+<!-- TABLE SECTION -->
+<section class="table-section">
+    <h2>Popular Food Menu</h2>
+
+    <table>
+        <tr>
+            <th>Food Item</th>
+            <th>Price</th>
+            <th>Delivery Time</th>
+            <th>Rating</th>
+        </tr>
+
+        <tr>
+            <td>Pizza</td>
+            <td>₹299</td>
+            <td>30 mins</td>
+            <td>4.8 ⭐</td>
+        </tr>
+
+        <tr>
+            <td>Burger</td>
+            <td>₹149</td>
+            <td>20 mins</td>
+            <td>4.5 ⭐</td>
+        </tr>
+
+        <tr>
+            <td>Fried Rice</td>
+            <td>₹199</td>
+            <td>25 mins</td>
+            <td>4.6 ⭐</td>
+        </tr>
+
+        <tr>
+            <td>Pasta</td>
+            <td>₹249</td>
+            <td>35 mins</td>
+            <td>4.7 ⭐</td>
+        </tr>
+    </table>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 FoodExpress | All Rights Reserved</p>
+</footer>
+
+<!-- INTERNAL JAVASCRIPT -->
+<script>
+function showMessage(){
+    alert("Welcome to FoodExpress! Your order page is opening...");
+}
+</script>
+
+</body>
+</html>

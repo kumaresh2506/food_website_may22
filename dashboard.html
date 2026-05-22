@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* PAGE LOADER */
+#loader{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:#ff5722;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.loader-circle{
+    width:70px;
+    height:70px;
+    border:8px solid white;
+    border-top:8px solid yellow;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+/* BODY */
+body{
+    background:#f4f4f4;
+}
+
+/* HEADER */
+header{
+    background:#ff5722;
+    color:white;
+    padding:15px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+header h1{
+    font-size:30px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+}
+
+nav ul li a:hover{
+    color:yellow;
+}
+
+/* DASHBOARD */
+.dashboard{
+    padding:30px 20px;
+}
+
+/* SEARCH BAR */
+.search-box{
+    margin-bottom:25px;
+    text-align:center;
+}
+
+.search-box input{
+    width:100%;
+    max-width:400px;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:16px;
+}
+
+/* CARDS */
+.card-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h2{
+    color:#ff5722;
+    margin-bottom:10px;
+}
+
+.card p{
+    margin-bottom:15px;
+    color:#555;
+}
+
+.card button{
+    padding:10px 20px;
+    border:none;
+    background:#ff5722;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.card button:hover{
+    background:#e64a19;
+}
+
+/* FORM SECTION */
+.form-section{
+    margin-top:40px;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.form-section h2{
+    margin-bottom:20px;
+    color:#ff5722;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.error{
+    color:red;
+    font-size:14px;
+    margin-top:5px;
+}
+
+.submit-btn{
+    padding:12px 20px;
+    background:#ff5722;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.submit-btn:hover{
+    background:#e64a19;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    z-index:10000;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+    width:90%;
+    max-width:350px;
+    animation:popup 0.4s ease;
+}
+
+@keyframes popup{
+    from{
+        transform:scale(0.5);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.modal-content h2{
+    color:#ff5722;
+    margin-bottom:15px;
+}
+
+.close-btn{
+    margin-top:15px;
+    background:#333;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.close-btn:hover{
+    background:black;
+}
+
+/* FOOTER */
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:40px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    nav ul{
+        justify-content:center;
+        margin-top:10px;
+    }
+
+    header h1{
+        font-size:24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE LOADER -->
+<div id="loader">
+    <div class="loader-circle"></div>
+</div>
+
+<!-- HEADER -->
+<header>
+    <h1>Food Delivery Dashboard</h1>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="order.html">Orders</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="bill.html">Bill</a></li>
+            <li><a href="logout.html">Logout</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- DASHBOARD -->
+<section class="dashboard">
+
+    <!-- SEARCH FILTER -->
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search Food Items...">
+    </div>
+
+    <!-- CARDS -->
+    <div class="card-container" id="cardContainer">
+
+        <div class="card">
+            <h2>Pizza</h2>
+            <p>Cheesy delicious pizza</p>
+            <button onclick="openModal('Pizza Ordered Successfully!')">
+                Order
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>Burger</h2>
+            <p>Tasty crispy burger</p>
+            <button onclick="openModal('Burger Ordered Successfully!')">
+                Order
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>Pasta</h2>
+            <p>Italian creamy pasta</p>
+            <button onclick="openModal('Pasta Ordered Successfully!')">
+                Order
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>Fried Rice</h2>
+            <p>Hot spicy fried rice</p>
+            <button onclick="openModal('Fried Rice Ordered Successfully!')">
+                Order
+            </button>
+        </div>
+
+    </div>
+
+    <!-- FORM VALIDATION -->
+    <div class="form-section">
+
+        <h2>Customer Details</h2>
+
+        <form id="customerForm">
+
+            <div class="input-group">
+                <label>Name</label>
+                <input type="text" id="name">
+                <div class="error" id="nameError"></div>
+            </div>
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="email">
+                <div class="error" id="emailError"></div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- MODAL POPUP -->
+<div class="modal" id="popupModal">
+
+    <div class="modal-content">
+
+        <h2 id="modalMessage"></h2>
+
+        <button class="close-btn" onclick="closeModal()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Food Delivery Dashboard</p>
+</footer>
+
+<!-- INTERNAL JAVASCRIPT -->
+<script>
+
+/* PAGE LOADER */
+window.addEventListener("load",function(){
+
+    setTimeout(function(){
+
+        document.getElementById("loader").style.display="none";
+
+    },1500);
+
+});
+
+/* SEARCH FILTER */
+document.getElementById("searchInput").addEventListener("keyup",function(){
+
+    let filter=this.value.toLowerCase();
+
+    let cards=document.querySelectorAll(".card");
+
+    cards.forEach(function(card){
+
+        let text=card.innerText.toLowerCase();
+
+        if(text.includes(filter)){
+
+            card.style.display="block";
+
+        }
+        else{
+
+            card.style.display="none";
+
+        }
+
+    });
+
+});
+
+/* MODAL POPUP */
+function openModal(message){
+
+    document.getElementById("modalMessage").innerHTML=message;
+
+    document.getElementById("popupModal").style.display="flex";
+
+}
+
+function closeModal(){
+
+    document.getElementById("popupModal").style.display="none";
+
+}
+
+/* FORM VALIDATION */
+document.getElementById("customerForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    let name=document.getElementById("name").value.trim();
+    let email=document.getElementById("email").value.trim();
+
+    let valid=true;
+
+    document.getElementById("nameError").innerHTML="";
+    document.getElementById("emailError").innerHTML="";
+
+    if(name===""){
+
+        document.getElementById("nameError").innerHTML=
+        "Name is required";
+
+        valid=false;
+    }
+
+    if(email===""){
+
+        document.getElementById("emailError").innerHTML=
+        "Email is required";
+
+        valid=false;
+    }
+
+    if(valid){
+
+        openModal("Customer Details Submitted Successfully!");
+
+    }
+
+});
+
+/* SESSION TIMEOUT */
+setTimeout(function(){
+
+    alert("Session Timeout! Redirecting to Home Page");
+
+    window.location.href="index.html";
+
+},60000); /* 60 seconds */
+
+</script>
+
+</body>
+</html>
